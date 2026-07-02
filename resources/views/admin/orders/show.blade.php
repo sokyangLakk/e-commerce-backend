@@ -73,7 +73,7 @@
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-slate-50">
-                            @foreach($order->orderItems as $item)
+                            @foreach($order->items as $item)
                             <tr class="group hover:bg-brand-pink-50/30 transition-colors">
                                 <td class="px-8 py-6">
                                     <div class="flex items-center gap-4">

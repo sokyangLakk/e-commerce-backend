@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 
 class Order extends Model {
-    protected $fillable = ['user_id', 'status', 'total_amount'];
+    protected $fillable = ['user_id', 'status', 'total_amount', 'name', 'phone', 'address', 'city'];
     protected $appends = ['total'];
 
     public function getTotalAttribute() {
@@ -16,7 +16,7 @@ class Order extends Model {
         return $this->belongsTo(User::class);
     }
 
-    public function orderItems() {
+    public function items() {
         return $this->hasMany(OrderItem::class);
     }
 }

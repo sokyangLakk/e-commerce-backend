@@ -20,6 +20,13 @@ class OrderController extends Controller
 
     public function store(Request $request)
     {
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'phone' => 'required|string|max:50',
+            'address' => 'required|string|max:255',
+            'city' => 'required|string|max:255',
+        ]);
+
         return DB::transaction(function () use ($request) {
             $cartItems = $request->user()->carts()->with('product')->get();
 
@@ -33,6 +40,10 @@ class OrderController extends Controller
             }
 
             $order = $request->user()->orders()->create([
+                'name' => $request->name,
+                'phone' => $request->phone,
+                'address' => $request->address,
+                'city' => $request->city,
                 'total_amount' => $totalAmount,
                 'status' => 'pending',
             ]);
